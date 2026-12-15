@@ -1,0 +1,63 @@
+:root{--bg:#0a0e1a;--panel:#121830;--panel2:#171f42;--text:#e8ecff;--muted:#93a0c9;
+--accent:#7c5cff;--green:#22d07a;--red:#ff4d6d;--gold:#ffc94d;--border:#26306b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#2a1e6e55,transparent),var(--bg);
+color:var(--text);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+padding:14px 22px;border-bottom:1px solid var(--border)}
+.logo{font-size:26px;font-weight:800}.logo span{color:var(--accent)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--panel);border:1px solid var(--border);border-radius:999px;
+padding:4px 12px;font-size:12.5px;color:var(--muted)}
+.badge.ok{color:var(--green);border-color:var(--green)}
+.badge.warn{color:var(--gold);border-color:var(--gold)}
+main{max-width:1020px;margin:0 auto;padding:26px 18px 40px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:.2em 0}
+.sub{color:var(--muted);max-width:760px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:20px 0}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+select,input{background:var(--panel);color:var(--text);border:1px solid var(--border);
+border-radius:10px;padding:10px 12px;font-size:15px}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--border);
+border-radius:12px;padding:12px 20px;font-size:16px;cursor:pointer}
+button:hover{filter:brightness(1.25)}button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(135deg,var(--accent),#4d8bff);border:0;font-weight:700}
+.cards-how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:24px 0}
+.cards-how div{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+.cards-how b{display:block;margin-bottom:6px}.cards-how span{color:var(--muted);font-size:14px}
+.season{color:var(--gold)}
+.hidden{display:none!important}
+.arena-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price-box,.score-box,.timer-box{background:var(--panel);border:1px solid var(--border);
+border-radius:14px;padding:12px 20px;min-width:190px;text-align:center}
+.asset-label{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.price{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.delta{color:var(--muted);font-variant-numeric:tabular-nums}
+.timer{font-size:44px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.phase{letter-spacing:.2em;color:var(--green);font-size:13px}
+.card-banner{margin:14px 0;padding:14px 18px;border-radius:14px;font-size:19px;font-weight:700;
+background:linear-gradient(90deg,#3a2a00,#57430a);border:1px solid var(--gold);color:var(--gold);
+animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+canvas{width:100%;height:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;margin-top:14px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.pos{font-size:19px;font-weight:800;padding:16px 30px}
+.pos.long{background:#0d3a24;border-color:var(--green);color:var(--green)}
+.pos.short{background:#3d1220;border-color:var(--red);color:var(--red)}
+.pos.flat{background:var(--panel2)}
+.pos.active{outline:3px solid currentColor}
+.lev{flex-direction:row;align-items:center;gap:10px}
+.emotes{display:flex;gap:6px}.emotes button{padding:8px 12px;font-size:18px}
+.emote-feed{min-height:26px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:12.5px;letter-spacing:.1em}
+td.hash{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--muted)}
+.hint{color:var(--muted);font-size:14px}
+.podium ol{font-size:20px;line-height:1.9}
+.how{margin-top:44px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 24px}
+.how li{margin:8px 0;color:var(--muted)}.how b{color:var(--text)}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13.5px}
+@media(max-width:640px){.price{font-size:24px}.pos{padding:14px 18px;flex:1}
+.price-box,.score-box,.timer-box{min-width:0;flex:1;padding:10px 8px}
+th,td{padding:9px 8px;font-size:14px}td.hash{font-size:11px;word-break:break-all}
+th:nth-child(4),td:nth-child(4){max-width:86px}}

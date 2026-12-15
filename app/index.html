@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TickArena — Play the Market · Solana Blitz v11</title>
+<meta name="description" content="90 seconds. One live chart. Hidden positions, VRF event cards, gasless flips on MagicBlock Ephemeral Rollups.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">⚡ Tick<span>Arena</span></div>
+  <div class="badges">
+    <span id="feedBadge" class="badge warn">FEED: …</span>
+    <span id="mbBadge" class="badge warn">MagicBlock ER: probing…</span>
+    <span id="sessionBadge" class="badge">guest session: —</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="lobby">
+    <h1>90 seconds. One live chart.<br>Every position hidden until the buzzer.</h1>
+    <p class="sub">Trading as an arena game — flip LONG / SHORT / FLAT gaslessly,
+    ride VRF event cards, and reveal at the buzzer. Built for
+    <b>Solana Blitz v11 · Play the Market</b> on MagicBlock Ephemeral Rollups,
+    session keys &amp; verifiable randomness. Virtual balance, real prices.</p>
+    <div class="row">
+      <label>Asset
+        <select id="asset"></select>
+      </label>
+      <label>Round
+        <select id="roundLen">
+          <option value="90" selected>90s (ranked)</option>
+          <option value="45">45s (quick)</option>
+          <option value="30">30s (demo)</option>
+        </select>
+      </label>
+      <label>Your name <input id="playerName" value="You" maxlength="14"></label>
+      <button id="playBtn" class="primary">▶ Play as guest — no wallet</button>
+    </div>
+    <div class="cards-how">
+      <div><b>🂡 VRF Event Cards</b><span>Every 15s randomness deals Volatility ×3, Black Swan, Golden Candle or Freeze-the-Leader.</span></div>
+      <div><b>🕶 Hidden positions</b><span>Opponents show only a SHA-256 commit hash. No copy-trading; reveal is simultaneous.</span></div>
+      <div><b>⛽ Gasless flips</b><span>One guest session key signs every flip — zero fees, zero popups, ER speed.</span></div>
+      <div><b>🏆 Season points</b><span>Podium points + streaks persist locally; on-chain commit lands with the devnet program.</span></div>
+    </div>
+    <p class="season" id="seasonLine"></p>
+  </section>
+
+  <section class="arena hidden" id="arena">
+    <div class="arena-top">
+      <div class="price-box">
+        <div id="assetLabel" class="asset-label">SOL/USD</div>
+        <div id="price" class="price">—</div>
+        <div id="priceDelta" class="delta">—</div>
+      </div>
+      <div class="timer-box">
+        <div id="timer" class="timer">90</div>
+        <div id="phase" class="phase">LIVE</div>
+      </div>
+      <div class="score-box">
+        <div class="asset-label">YOUR SCORE</div>
+        <div id="myScore" class="price">10,000</div>
+        <div id="myPos" class="delta">FLAT</div>
+      </div>
+    </div>
+
+    <div id="cardBanner" class="card-banner hidden"></div>
+    <canvas id="chart" width="960" height="320" aria-label="live price chart"></canvas>
+
+    <div class="controls">
+      <button id="longBtn" class="pos long">▲ LONG</button>
+      <button id="flatBtn" class="pos flat">■ FLAT</button>
+      <button id="shortBtn" class="pos short">▼ SHORT</button>
+      <label class="lev">Leverage <b id="levVal">5×</b>
+        <input id="lev" type="range" min="1" max="20" value="5">
+      </label>
+      <div class="emotes" id="emotes"></div>
+    </div>
+    <div id="emoteFeed" class="emote-feed" aria-live="polite"></div>
+
+    <h3>Arena — positions hidden until buzzer</h3>
+    <table id="board"><thead><tr>
+      <th>#</th><th>Player</th><th>Position</th><th>Commit hash</th><th>Score</th>
+    </tr></thead><tbody></tbody></table>
+    <p class="hint" id="spectatorLine"></p>
+  </section>
+
+  <section class="podium hidden" id="podium">
+    <h2>🏁 Buzzer — positions revealed</h2>
+    <ol id="podiumList"></ol>
+    <p id="pointsLine"></p>
+    <div class="row">
+      <button id="againBtn" class="primary">↻ Play again</button>
+      <button id="replayBtn">⬇ Download replay (seed + actions)</button>
+      <button id="lobbyBtn">Lobby</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How MagicBlock powers this</h2>
+    <ul>
+      <li><b>Ephemeral Rollup delegation</b> — room + player accounts delegate to the ER for the round: ~10ms flips, zero fees; results commit back to Solana base layer at the buzzer.</li>
+      <li><b>Session keys</b> — one guest approval, then every flip/leverage/emote is signed silently. No wallet popups mid-round.</li>
+      <li><b>VRF</b> — event cards are dealt by verifiable randomness, not a server RNG; the draw byte + proof reference are shown in-game.</li>
+      <li><b>Hidden positions</b> — commit-hash now, Private ER as the stretch goal; either way copy-trading is impossible.</li>
+      <li><b>Cranks</b> — scheduled card draws + buzzer so rounds run keeper-free.</li>
+    </ul>
+    <p class="hint" id="honestyLine"></p>
+  </section>
+</main>
+<footer>TickArena · Solana Blitz v11 (MagicBlock) · virtual balance only — entertainment, not financial advice.</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
