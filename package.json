@@ -1,0 +1,11 @@
+{
+  "name": "tickarena",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TickArena — Play the Market arena game on MagicBlock (Solana Blitz v11)",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "serve": "python3 -m http.server 4173 --directory app"
+  }
+}

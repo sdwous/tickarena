@@ -1,0 +1,14 @@
+[toolchain]
+package_manager = "npm"
+[features]
+resolution = true
+skip-lint = false
+[programs.devnet]
+tickarena = "EERM5WGBEFRqvS7eyBdsZz7vLycMpQRkjbgoEq5A9m6M"
+[registry]
+url = "https://api.apr.dev"
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+[scripts]
+test = "node --test tests/engine.test.mjs"
