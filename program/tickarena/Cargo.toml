@@ -1,0 +1,22 @@
+[package]
+name = "tickarena"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "tickarena"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+# Pin verified 15 Dec 2026: SDK 0.20.x removed anchor-compat and #[vrf]
+# does not compile there; 0.18.x + anchor-compat matches Anchor 0.31.1.
+ephemeral-rollups-sdk = { version = "0.18", features = ["anchor-compat", "vrf", "crank"] }
